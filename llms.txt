@@ -1,0 +1,35 @@
+# @raiton/analytics
+
+Product analytics Raiton Bolt: versioned event ingestion, identities/sessions, funnels, retention, behavioral cohorts/segments, CDP destinations and privacy-first consent/minimization/deletion.
+
+## Capabilities
+- foundation (001): kernel, config, memory adapter, plugin, audit, health, CLI
+- ingestion (002): versioned schemas, server/client ingestion, clock skew reject/clamp, dedupe, batch, quotas, metrics
+- identity (003): identities, aliases (merge/separate), profiles, sessions, consents
+- funnels (004): ordered steps, conversion/drop-off, windows, time stats, segment filter
+- retention (005): first-seen day/week cohorts, per-period retention, segment filter, cleanup
+- cohorts (006): behavioral cohorts, versioned segments, quota/sampling, consenting membership, export
+- cdp (007): destinations, field mapping, PII blocking/minimization, retries, delivery log, idempotence
+- privacy (008): consent record/withdraw, delete/anonymize subject with proof/audit/DSR
+
+Dependencies: identity→ingestion; funnels→identity; retention→identity; cohorts→retention; cdp→cohorts; privacy→ingestion. foundation always included. Aliases and 1–3 digit codes normalize.
+
+## Public API
+- createAnalyticsKernel(config, {adapter, now, hooks, validateSecrets}), AnalyticsRuntime.configure/use/require/reset
+- MemoryAnalyticsAdapter, validateAnalyticsAdapter, setAnalyticsAdapter/getAnalyticsAdapter
+- analyticsHealth(kernel)
+- Kernel services: ingestion, identity, funnels, retention, cohorts, cdp, privacy, metrics
+- CQRS: defineCommand/defineQuery contracts + one handler per action
+- REST /analytics (public /health; guarded routes with analytics:track/read/cohort/write/privacy)
+- MCP tools: analytics.track, analytics.query, analytics.cohort
+- CLI: raiton analytics init|track|report|doctor|capabilities|generate|privacy (--json, 0/1/2 exit codes)
+- Persistence: source/persistence/model.ts + generator.ts (Prisma, Drizzle, TypeORM, Kysely, Sequelize, generic)
+
+## Key errors
+ANALYTICS_CONFIG_INVALID, ANALYTICS_CAPABILITY_UNKNOWN, ANALYTICS_CAPABILITY_DEPENDENCY, ANALYTICS_CAPABILITY_DISABLED, ANALYTICS_SECRET_MISSING, ANALYTICS_ADAPTER_MISSING, ANALYTICS_ADAPTER_INCOMPLETE, ANALYTICS_SCHEMA_INVALID, ANALYTICS_EVENT_INVALID, ANALYTICS_EVENT_SCHEMA_INVALID, ANALYTICS_EVENT_CLOCK_SKEW, ANALYTICS_CONSENT_REQUIRED, ANALYTICS_CONSENT_WITHDRAWN, ANALYTICS_IDENTITY_CONFLICT, ANALYTICS_PII_BLOCKED, ANALYTICS_EXPORT_FAILED, ANALYTICS_QUOTA_EXCEEDED, ANALYTICS_TENANT_FORBIDDEN.
+
+## Hooks (optional peers, no static imports)
+vault.encrypt/sign/decrypt, compliance.evidence/dsr, flags.exposure, agents.resources, destinations.deliver/onConsentWithdrawn, hostEvents.ingestEvent.
+
+## Commands
+bun install; bun run typecheck; bun test tests

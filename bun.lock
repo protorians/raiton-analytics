@@ -4,14 +4,33 @@
   "workspaces": {
     "": {
       "name": "@raiton/analytics",
+      "dependencies": {
+        "commander": "^14.0.2",
+      },
       "devDependencies": {
         "@types/bun": "^1.4.2",
         "raiton": "^6.22.0-beta.48",
         "typescript": "^7.0.2",
       },
       "peerDependencies": {
+        "@raiton/agents": "^0.3.0",
+        "@raiton/ai": "^0.3.0",
+        "@raiton/auth": "^0.1.0",
+        "@raiton/compliance": "^0.0.1",
+        "@raiton/flags": "^0.1.0",
+        "@raiton/studio": "^0.1.0",
+        "@raiton/vault": "^0.0.1",
         "raiton": "^6.22.0-beta.48",
       },
+      "optionalPeers": [
+        "@raiton/agents",
+        "@raiton/ai",
+        "@raiton/auth",
+        "@raiton/compliance",
+        "@raiton/flags",
+        "@raiton/studio",
+        "@raiton/vault",
+      ],
     },
   },
   "packages": {

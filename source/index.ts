@@ -1,7 +1,36 @@
 /**
  * Public barrel for `@raiton/analytics`.
- *
- * The package is at its initialization stage. Capabilities are added
- * incrementally from the foundation specification and re-exported here.
  */
 export const PACKAGE_NAME = "@raiton/analytics"
+export const PACKAGE_VERSION = "0.1.0-beta.1"
+
+export * from "./types.ts"
+export * from "./errors.ts"
+export * from "./config.ts"
+export * from "./utils.ts"
+export * from "./kernel.ts"
+export * from "./plugin.ts"
+export * from "./events.ts"
+export * from "./adapters/memory.ts"
+export * from "./services/metrics.ts"
+export * from "./services/ingestion.ts"
+export * from "./services/identity.ts"
+export * from "./services/funnels.ts"
+export * from "./services/retention.ts"
+export * from "./services/cohorts.ts"
+export * from "./services/cdp.ts"
+export * from "./services/privacy.ts"
+export * from "./cqrs/contracts.ts"
+export * from "./cqrs/handlers.ts"
+export * from "./http/contracts.ts"
+export * from "./controllers/analytics.controller.ts"
+export * from "./mcp/server.ts"
+export * from "./agents/tools.ts"
+export * from "./graphql/resolvers.ts"
+export * from "./studio/resources.ts"
+export * from "./jobs.ts"
+export * from "./decorators.ts"
+export * from "./persistence/model.ts"
+export * from "./persistence/generator.ts"
+export * from "./cli/service.ts"
+export * from "./commands/definitions.ts"
