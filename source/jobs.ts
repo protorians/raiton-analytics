@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {Every, Scheduler} from "raiton/framework"
+import {Every, Hookable, Scheduler} from "raiton/framework"
 import {Process, Processor, QUEUE_PROCESSOR_METADATA} from "raiton/queues"
 import type {ProcessorMetadataInterface} from "raiton/types"
 import {AnalyticsRuntime} from "./kernel.ts"
@@ -112,6 +112,7 @@ function ProcessCompat(name: string) {
   }
 }
 
+@Hookable()
 @Scheduler({name: "raiton-analytics-maintenance"})
 export class AnalyticsMaintenanceScheduler {
   @Every("1m", {name: "analytics:export-retries"})
@@ -129,6 +130,7 @@ export class AnalyticsMaintenanceScheduler {
   }
 }
 
+@Hookable()
 @Processor("analytics-batch", {concurrency: 5, timeoutMs: 30_000})
 export class AnalyticsBatchProcessor {
   @ProcessCompat("batch-ingest")
@@ -145,6 +147,7 @@ export class AnalyticsBatchProcessor {
   }
 }
 
+@Hookable()
 @Processor("analytics-exports", {concurrency: 3, timeoutMs: 30_000})
 export class AnalyticsExportProcessor {
   @ProcessCompat("export-retry")
@@ -160,6 +163,7 @@ export class AnalyticsExportProcessor {
   }
 }
 
+@Hookable()
 @Processor("analytics-privacy", {concurrency: 1, timeoutMs: 60_000})
 export class AnalyticsPrivacyProcessor {
   @ProcessCompat("privacy-delete")

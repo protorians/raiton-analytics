@@ -3,6 +3,7 @@ import {Arg, GqlContext, GqlCurrentUser, Mutation, Query, Resolver} from "raiton
 import {Authenticate} from "raiton/auth"
 import {t} from "raiton/contracts"
 import type {AuthPrincipal} from "raiton/types"
+import {Hookable} from "raiton/framework"
 import {AnalyticsRuntime} from "../kernel.ts"
 import {requestContext} from "../controllers/analytics.controller.ts"
 import {ANALYTICS_ERRORS, AnalyticsError} from "../errors.ts"
@@ -25,6 +26,7 @@ function principalId(principal: AuthPrincipal | null): string {
  * Optional GraphQL surface. Every field delegates to the same service and
  * guards as REST, including tenant filters and privacy rules.
  */
+@Hookable()
 @Resolver("AnalyticsQuery")
 @Authenticate("jwt")
 export class AnalyticsGraphQLResolver {

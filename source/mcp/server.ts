@@ -1,5 +1,5 @@
 import "reflect-metadata"
-import {McpArg, McpServer, McpTool} from "raiton/framework"
+import {Hookable, McpArg, McpServer, McpTool} from "raiton/framework"
 import {AnalyticsRuntime} from "../kernel.ts"
 import type {AnalyticsOperationContext, CohortCriteria} from "../types.ts"
 import {ANALYTICS_ERRORS, AnalyticsError} from "../errors.ts"
@@ -22,9 +22,10 @@ function ctxOf(actorId?: string, tenantId?: string, organizationId?: string, cor
  * service as the REST, GraphQL and CLI surfaces. Scopes and rate limiting are
  * enforced by Raiton before the method runs.
  */
+@Hookable()
 @McpServer({
   name: "analytics",
-  version: "0.1.0-beta.1",
+  version: "0.1.0-beta.2",
   description: "Product analytics: ingestion, identities, funnels, retention, cohorts, CDP and privacy.",
   path: "/mcp/analytics",
   rateLimitPerMinute: 60,

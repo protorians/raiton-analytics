@@ -1,4 +1,5 @@
 import {CommandHandler, QueryHandler} from "raiton/cqrs"
+import {Hookable} from "raiton/framework"
 import {AnalyticsRuntime, type AnalyticsKernel} from "../kernel.ts"
 import {analyticsHealth} from "../plugin.ts"
 import type {AnalyticsOperationContext} from "../types.ts"
@@ -18,6 +19,7 @@ function ctxOf(payload: Record<string, any>): AnalyticsOperationContext {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeclareEventSchemaCommand)
 export class DeclareEventSchemaHandler {
   async handle(message: any) {
@@ -33,6 +35,7 @@ export class DeclareEventSchemaHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.TrackEventCommand)
 export class TrackEventHandler {
   async handle(message: any) {
@@ -52,6 +55,7 @@ export class TrackEventHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.TrackBatchCommand)
 export class TrackBatchHandler {
   async handle(message: any) {
@@ -59,6 +63,7 @@ export class TrackBatchHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AliasIdentityCommand)
 export class AliasIdentityHandler {
   async handle(message: any) {
@@ -72,6 +77,7 @@ export class AliasIdentityHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.RecordConsentCommand)
 export class RecordConsentHandler {
   async handle(message: any) {
@@ -88,6 +94,7 @@ export class RecordConsentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.WithdrawConsentCommand)
 export class WithdrawConsentHandler {
   async handle(message: any) {
@@ -96,6 +103,7 @@ export class WithdrawConsentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateFunnelCommand)
 export class CreateFunnelHandler {
   async handle(message: any) {
@@ -110,6 +118,7 @@ export class CreateFunnelHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ComputeFunnelCommand)
 export class ComputeFunnelHandler {
   async handle(message: any) {
@@ -123,6 +132,7 @@ export class ComputeFunnelHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateCohortCommand)
 export class CreateCohortHandler {
   async handle(message: any) {
@@ -138,6 +148,7 @@ export class CreateCohortHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ComputeCohortCommand)
 export class ComputeCohortHandler {
   async handle(message: any) {
@@ -145,6 +156,7 @@ export class ComputeCohortHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.ExportCohortCommand)
 export class ExportCohortHandler {
   async handle(message: any) {
@@ -153,6 +165,7 @@ export class ExportCohortHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateSegmentCommand)
 export class CreateSegmentHandler {
   async handle(message: any) {
@@ -165,6 +178,7 @@ export class CreateSegmentHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.CreateDestinationCommand)
 export class CreateDestinationHandler {
   async handle(message: any) {
@@ -182,6 +196,7 @@ export class CreateDestinationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DisableDestinationCommand)
 export class DisableDestinationHandler {
   async handle(message: any) {
@@ -189,6 +204,7 @@ export class DisableDestinationHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.DeleteSubjectCommand)
 export class DeleteSubjectHandler {
   async handle(message: any) {
@@ -196,6 +212,7 @@ export class DeleteSubjectHandler {
   }
 }
 
+@Hookable()
 @CommandHandler(C.AnonymizeSubjectCommand)
 export class AnonymizeSubjectHandler {
   async handle(message: any) {
@@ -203,6 +220,7 @@ export class AnonymizeSubjectHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSchemasQuery)
 export class ListSchemasHandler {
   async handle(message: any) {
@@ -210,6 +228,7 @@ export class ListSchemasHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ResolveIdentityQuery)
 export class ResolveIdentityHandler {
   async handle(message: any) {
@@ -219,6 +238,7 @@ export class ResolveIdentityHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListIdentitiesQuery)
 export class ListIdentitiesHandler {
   async handle(message: any) {
@@ -227,6 +247,7 @@ export class ListIdentitiesHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSessionsQuery)
 export class ListSessionsHandler {
   async handle(message: any) {
@@ -235,6 +256,7 @@ export class ListSessionsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListFunnelsQuery)
 export class ListFunnelsHandler {
   async handle(message: any) {
@@ -242,6 +264,7 @@ export class ListFunnelsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.RetentionQuery)
 export class RetentionQueryHandler {
   async handle(message: any) {
@@ -256,6 +279,7 @@ export class RetentionQueryHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListCohortsQuery)
 export class ListCohortsHandler {
   async handle(message: any) {
@@ -263,6 +287,7 @@ export class ListCohortsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListSegmentsQuery)
 export class ListSegmentsHandler {
   async handle(message: any) {
@@ -271,6 +296,7 @@ export class ListSegmentsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.ListDestinationsQuery)
 export class ListDestinationsHandler {
   async handle(message: any) {
@@ -278,6 +304,7 @@ export class ListDestinationsHandler {
   }
 }
 
+@Hookable()
 @QueryHandler(C.HealthQuery)
 export class HealthHandler {
   async handle(message: any) {

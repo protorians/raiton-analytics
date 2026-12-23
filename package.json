@@ -1,6 +1,6 @@
 {
   "name": "@raiton/analytics",
-  "version": "0.1.0-beta.1",
+  "version": "0.1.0-beta.2",
   "description": "Product analytics for the Raiton framework: event ingestion, identities, funnels, retention, cohorts, CDP destinations and privacy-first policies.",
   "repository": {
     "type": "git",
@@ -59,7 +59,7 @@
   },
   "devDependencies": {
     "@types/bun": "^1.4.2",
-    "raiton": "^6.22.0-beta.48",
+    "raiton": "^6.23.2-beta.51",
     "typescript": "^7.0.2"
   },
   "engines": {
@@ -67,7 +67,7 @@
   },
   "license": "MIT",
   "peerDependencies": {
-    "raiton": "^6.22.0-beta.48",
+    "raiton": "^6.23.2-beta.51",
     "@raiton/flags": "^0.1.0",
     "@raiton/compliance": "^0.0.1",
     "@raiton/vault": "^0.0.1",

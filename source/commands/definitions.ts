@@ -52,7 +52,7 @@ export abstract class AnalyticsDomainCommand extends RaitonCommand {
 export class InitCommand extends AnalyticsDomainCommand {
   readonly name = "init"
   readonly description = "Configure @raiton/analytics dans une application Raiton"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("init")
@@ -74,7 +74,7 @@ export class InitCommand extends AnalyticsDomainCommand {
 export class TrackCommand extends AnalyticsDomainCommand {
   readonly name = "track"
   readonly description = "Envoie un événement analytics de test"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("track")
@@ -100,7 +100,7 @@ export class TrackCommand extends AnalyticsDomainCommand {
 export class ReportCommand extends AnalyticsDomainCommand {
   readonly name = "report"
   readonly description = "Produit un funnel, une rétention ou une cohorte"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("report")
@@ -130,7 +130,7 @@ export class ReportCommand extends AnalyticsDomainCommand {
 export class DoctorCommand extends AnalyticsDomainCommand {
   readonly name = "doctor"
   readonly description = "Diagnostique les schémas, consentements et destinations"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("doctor")
@@ -144,7 +144,7 @@ export class DoctorCommand extends AnalyticsDomainCommand {
 export class CapabilitiesCommand extends AnalyticsDomainCommand {
   readonly name = "capabilities"
   readonly description = "Liste les capacités @raiton/analytics et leur état"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("capabilities")
@@ -157,7 +157,7 @@ export class CapabilitiesCommand extends AnalyticsDomainCommand {
 export class GenerateCommand extends AnalyticsDomainCommand {
   readonly name = "generate"
   readonly description = "Génère les artefacts de persistance ORM-agnostiques"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("generate")
@@ -176,7 +176,7 @@ export class GenerateCommand extends AnalyticsDomainCommand {
 export class PrivacyCommand extends AnalyticsDomainCommand {
   readonly name = "privacy"
   readonly description = "Supprime ou anonymise les données d'un sujet (confirmation requise)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     this.cli.command("privacy")
@@ -201,7 +201,7 @@ const DOMAIN_COMMANDS = [
 export default class AnalyticsCommand extends AnalyticsDomainCommand {
   readonly name = "analytics"
   readonly description = "Analytics produit (@raiton/analytics)"
-  readonly version = "0.1.0-beta.1"
+  readonly version = "0.1.0-beta.2"
 
   register(): void {
     const analytics = this.analyticsParent

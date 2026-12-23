@@ -182,7 +182,7 @@ describe("AnalyticsPlugin and health", () => {
     expect(kernel.adapter.name).toBe("memory")
     const health = await analyticsHealth(kernel)
     expect(health.adapter).toBe("memory")
-    expect(health.adapterVersion).toBe("0.1.0-beta.1")
+    expect(health.adapterVersion).toBe("0.1.0-beta.2")
     expect(health.capabilities).toEqual([...ALL_CAPABILITIES])
     expect(health.status).toBe("healthy")
     expect(health.checks.find(check => check.name === "secret:ANALYTICS_SIGNING_KEY")?.status).toBe("pass")

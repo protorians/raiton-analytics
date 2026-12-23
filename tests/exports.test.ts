@@ -11,7 +11,7 @@ const packageRoot = path.join(import.meta.dir, "..")
 describe("@raiton/analytics public surface", () => {
   it("exposes the package barrel and version", () => {
     expect(pkg.PACKAGE_NAME).toBe("@raiton/analytics")
-    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.1")
+    expect(pkg.PACKAGE_VERSION).toBe("0.1.0-beta.2")
     expect(typeof pkg.createAnalyticsKernel).toBe("function")
     expect(pkg.MemoryAnalyticsAdapter).toBeDefined()
     expect(pkg.AnalyticsPlugin).toBeDefined()
@@ -24,7 +24,7 @@ describe("@raiton/analytics public surface", () => {
   it("declares its manifest name, version, bridge, CLI and bin", async () => {
     const manifest = await Bun.file(new URL("../package.json", import.meta.url)).json()
     expect(manifest.name).toBe("@raiton/analytics")
-    expect(manifest.version).toBe("0.1.0-beta.1")
+    expect(manifest.version).toBe("0.1.0-beta.2")
     expect(manifest.main).toBe("./source/index.ts")
     expect(manifest.bin["raiton-analytics"]).toBe("source/bin/index.ts")
     expect(manifest.raiton?.artifacts).toBe("./source/artifacts.ts")

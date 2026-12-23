@@ -2,7 +2,7 @@
  * Public barrel for `@raiton/analytics`.
  */
 export const PACKAGE_NAME = "@raiton/analytics"
-export const PACKAGE_VERSION = "0.1.0-beta.1"
+export const PACKAGE_VERSION = "0.1.0-beta.2"
 
 export * from "./types.ts"
 export * from "./errors.ts"
